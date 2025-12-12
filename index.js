@@ -1,21 +1,12 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import App from './App';
-import { Provider } from 'react-redux';
-import store from './store';
-import './index.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import 'typeface-varela-round';
+const app = require('./app');
+const http = require('http');
+const { PORT } = require('./utils/config');
+const connectToDB = require('./db');
 
-// Polyfill for Node.js buffer (fixes htmlparser2 / safe-buffer errors)
-import { Buffer } from 'buffer';
-window.Buffer = window.Buffer || Buffer;
+connectToDB();
 
-ReactDOM.render(
-  <Router>
-    <Provider store={store}>
-      <App />
-    </Provider>
-  </Router>,
-  document.getElementById('root')
-);
+const server = http.createServer(app);
+
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
